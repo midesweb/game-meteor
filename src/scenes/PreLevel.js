@@ -18,6 +18,17 @@ export class PreLevel extends Scene {
       },
       { 
         initialPosition: {
+          x: 200, 
+          y: 200,
+        },
+        finalPosition: {
+          x: 100,
+          y: 750,
+        },
+        duration: 10000,
+      },
+      { 
+        initialPosition: {
           x: 100, 
           y: 900,
         },

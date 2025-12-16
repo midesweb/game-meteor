@@ -35,6 +35,11 @@ export class Meteor extends Phaser.GameObjects.Image {
         x: config.finalPosition.x,
         y: config.finalPosition.y,
         duration: config.duration,
+        onComplete: () => {
+          if(this.scene) {
+            this.scene.decrementLives();
+          }
+        }
     });
   }
 

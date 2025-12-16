@@ -1,3 +1,4 @@
+import { GameOver } from "./scenes/GameOver";
 import { Level } from "./scenes/Level";
 import { PreLevel } from "./scenes/PreLevel";
 
@@ -11,7 +12,7 @@ export const config = {
         autoCenter: Phaser.Scale.CENTER_BOTH
     },
     scene: [
-        PreLevel, Level,
+        PreLevel, Level, GameOver
     ],
     physics: {
         default: 'arcade',

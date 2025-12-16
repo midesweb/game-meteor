@@ -9,7 +9,8 @@ export class Level extends Scene
     #meteorsLeft;
     #meteors;
     #currenLevel;
-    #previousScore
+    #previousScore;
+    #lives;
 
     constructor ()
     {
@@ -21,6 +22,7 @@ export class Level extends Scene
         this.#meteorsLeft = data.meteors.length;
         this.#currenLevel = data.currentLevel;
         this.#previousScore = data.score;
+        this.#lives = 2;
     }
    
     create ()
@@ -50,6 +52,16 @@ export class Level extends Scene
             sufix: "Score ",
             fontSize: '18px',
             score: this.#previousScore,
+        });
+
+        this.livesCounter = new Scoreboard(this, {
+            sufix: "Lives ",
+            fontSize: '18px',
+            position: {
+                x: 16,
+                y: 40,
+            },
+            score: this.#lives,
         });
     }
 
@@ -86,6 +98,20 @@ export class Level extends Scene
                 nextLevel: this.#currenLevel + 1,
                 score: this.scoreboard.getScore(),
             })
+        }
+    }
+
+    incrementMeteorsLeft() {
+        this.#meteorsLeft ++;
+    }
+
+    decrementLives() {
+        this.#lives --;
+        this.livesCounter.addPoints(-1);
+        if(this.#lives == 0) {
+            this.scene.start('GameOver', {
+                score: this.scoreboard.getScore(),
+            });
         }
     }
 }
