@@ -7,15 +7,19 @@ export class MeteorLarge extends Meteor {
   }
 
   prepareDestroy(meteorsGroup) {
-    meteorsGroup.add(new MeteorSmall(this.scene, {
-      initialPosition: {
-        x: this.x, 
-        y: this.y,
-      },
-      finalPosition: {
-        x: this.x, 
-        y: -50
-      }
-    }));
+    for(let i = 1; i <= 3; i++) {
+      meteorsGroup.add(new MeteorSmall(this.scene, {
+        initialPosition: {
+          x: this.x, 
+          y: this.y,
+        },
+        finalPosition: {
+          x: this.x  + Phaser.Math.Between(-500, 500), 
+          y: -50
+        },
+        duration: 3000,
+      }));
+    }
+    this.scene.incrementMeteorsLeft();
   }
 }

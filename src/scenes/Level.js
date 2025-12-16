@@ -22,7 +22,7 @@ export class Level extends Scene
         this.#meteorsLeft = data.meteors.length;
         this.#currenLevel = data.currentLevel;
         this.#previousScore = data.score;
-        this.#lives = 2;
+        this.#lives = 3;
     }
    
     create ()
@@ -34,7 +34,7 @@ export class Level extends Scene
         this.shootsGroup = this.physics.add.group();
 
         this.#meteors.forEach(meteorConfig => {
-            this.meteorsGroup.add(new MeteorLarge(this, meteorConfig));
+            this.meteorsGroup.add(new meteorConfig.type(this, meteorConfig));
         });
         
         

@@ -1,4 +1,6 @@
 import { Scene } from 'phaser';
+import { MeteorSmall } from '../objects/MeteorSmall';
+import { MeteorLarge } from '../objects/MeteorLarge';
 
 export class PreLevel extends Scene {
   
@@ -6,6 +8,7 @@ export class PreLevel extends Scene {
   #levels = [
     [
       { 
+        type: MeteorSmall,
         initialPosition: {
           x: 700, 
           y: 700,
@@ -17,6 +20,7 @@ export class PreLevel extends Scene {
         duration: 10000,
       },
       { 
+        type: MeteorLarge,
         initialPosition: {
           x: 200, 
           y: 200,
@@ -28,6 +32,7 @@ export class PreLevel extends Scene {
         duration: 10000,
       },
       { 
+        type: MeteorSmall,
         initialPosition: {
           x: 100, 
           y: 900,
@@ -41,15 +46,29 @@ export class PreLevel extends Scene {
     ],
     [
       { 
-        x: 100, 
-        y: 400,
+        type: MeteorLarge,
+        initialPosition: {
+          x: 100, 
+          y: 400,
+        },
+        finalPosition: {
+          x: 700,
+          y: -50,
+        },
         duration: 6000,
       },
       { 
-        x: 400, 
-        y: 200,
-        duration: 2000,
-      }
+        type: MeteorLarge,
+        initialPosition: {
+          x: 900, 
+          y: 800,
+        },
+        finalPosition: {
+          x: 100,
+          y: -50,
+        },
+        duration: 6000,
+      },
     ]
   ];
   #score = 0;
